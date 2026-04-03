@@ -1,0 +1,270 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Pretendard', sans-serif;
+}
+
+body {
+    /* 부드럽고 세련된 느낌의 그라데이션 배경 */
+    background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+}
+
+.start-screen, .question-screen {
+    /* 글래스모피즘(Glassmorphism) 효과 적용 */
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 60px 40px;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    animation: fadeIn 0.8s ease-out;
+}
+
+h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #2b3a4a;
+    letter-spacing: -1px;
+}
+
+p {
+    font-size: 1.2rem;
+    color: #5a6a7a;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    word-break: keep-all;
+}
+
+.start-btn {
+    background: #ffffff;
+    color: #6a82fb;
+    border: none;
+    padding: 18px 45px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.start-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(106, 130, 251, 0.3);
+    background: #6a82fb;
+    color: white;
+}
+
+.start-btn:active {
+    transform: translateY(1px);
+}
+
+/* 질의응답 화면 관련 스타일 */
+.question-number {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #6a82fb;
+    margin-bottom: 20px;
+    display: inline-block;
+    background: rgba(106, 130, 251, 0.1);
+    padding: 8px 20px;
+    border-radius: 20px;
+}
+
+.question-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2b3a4a;
+    margin-bottom: 40px;
+    word-break: keep-all;
+    line-height: 1.4;
+}
+
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.option-btn {
+    background: #ffffff;
+    color: #4a5a6a;
+    border: 2px solid transparent;
+    padding: 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    word-break: keep-all;
+    text-align: center;
+}
+
+.option-btn:hover {
+    border-color: #6a82fb;
+    background: #f4f6ff;
+    transform: translateY(-2px);
+    color: #2b3a4a;
+}
+
+.option-btn:active {
+    transform: translateY(1px);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 모바일 화면 대응 */
+@media (max-width: 480px) {
+    .start-screen, .question-screen {
+        padding: 40px 20px;
+    }
+    
+    h1 {
+        font-size: 2.2rem;
+    }
+    
+    p {
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+    
+    .start-btn {
+        padding: 15px 35px;
+        font-size: 1.1rem;
+        width: 100%;
+    }
+
+    .question-text {
+        font-size: 1.5rem;
+    }
+
+    .option-btn {
+        padding: 15px;
+        font-size: 1rem;
+    }
+}
+
+/* 결과 화면 관련 스타일 */
+.result-screen {
+    /* 기존 스타일과 동일한 글래스모피즘 효과 */
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 50px 30px;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    animation: fadeIn 0.8s ease-out;
+}
+
+.result-subtitle {
+    font-size: 1.2rem;
+    color: #5a6a7a;
+    margin-bottom: 5px;
+}
+
+.result-mbti {
+    font-size: 5.5rem;
+    font-weight: 900;
+    color: #6a82fb;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.result-image {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 20px auto;
+    display: block;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    background-color: white;
+    border: 4px solid rgba(255,255,255,0.7);
+}
+
+.result-nickname {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #2b3a4a;
+    margin-bottom: 15px;
+}
+
+.result-desc {
+    font-size: 1.15rem;
+    color: #4a5a6a;
+    margin-bottom: 30px;
+    line-height: 1.5;
+    word-break: keep-all;
+}
+
+.humor-box {
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+}
+
+.humor-q {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #5a6a7a;
+    margin-bottom: 10px;
+}
+
+.humor-a {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ef476f;
+    word-break: keep-all;
+    line-height: 1.4;
+}
+
+@media (max-width: 480px) {
+    .result-screen {
+        padding: 40px 20px;
+    }
+    .result-mbti {
+        font-size: 4rem;
+    }
+    .result-image {
+        width: 160px;
+        height: 160px;
+    }
+    .result-nickname {
+        font-size: 1.4rem;
+    }
+    .result-desc {
+        font-size: 1rem;
+    }
+    .humor-a {
+        font-size: 1rem;
+    }
+}
